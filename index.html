@@ -3243,6 +3243,135 @@
             background: rgba(91,141,239,0.08); border-color: var(--cat-a);
             color: var(--cat-a);
         }
+    
+        /* v23 onboarding simplification */
+        .login-screen.active {
+            align-items: center;
+            justify-content: center;
+            padding: 28px 20px;
+            background:
+                radial-gradient(circle at top, rgba(191,219,254,0.28), transparent 28%),
+                linear-gradient(180deg, #F8FAFC 0%, #F4F7FB 100%);
+        }
+        .ob-container {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .ob-hero {
+            margin-bottom: 14px;
+            padding: 18px 18px 8px;
+        }
+        .ob-hero-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 10px;
+            color: #64748B;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: -0.1px;
+        }
+        .ob-hero-label svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .ob-logo, .ob-title, .ob-subtitle { display: none !important; }
+        .ob-hero-title {
+            font-size: 32px;
+            line-height: 1.12;
+            letter-spacing: -1px;
+            font-weight: 800;
+            color: #0F172A;
+            margin-bottom: 6px;
+        }
+        .ob-hero-subtitle {
+            font-size: 14px;
+            color: #64748B;
+            line-height: 1.5;
+        }
+        .ob-panel {
+            background:
+                radial-gradient(circle at top right, rgba(96,165,250,0.12), transparent 34%),
+                linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(248,250,252,0.98) 100%);
+            border: 1px solid rgba(255,255,255,0.78);
+            box-shadow: 0 20px 50px rgba(15,23,42,0.08);
+            border-radius: 28px;
+            padding: 18px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        .ob-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(15,23,42,0.06);
+            border-radius: 22px;
+            padding: 18px 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 10px 30px rgba(15,23,42,0.04);
+        }
+        .ob-section-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #0F172A;
+            letter-spacing: -0.15px;
+            text-transform: none;
+            margin-bottom: 6px;
+        }
+        .ob-section-desc {
+            font-size: 13px;
+            color: #64748B;
+            line-height: 1.55;
+            margin: 0 0 12px;
+        }
+        .ob-input {
+            background: #F8FAFC;
+            border: 1.5px solid rgba(15,23,42,0.08);
+            border-radius: 16px;
+            min-height: 48px;
+            font-size: 15px;
+            padding: 13px 15px;
+        }
+        .ob-input:focus {
+            border-color: #2563EB;
+            background: #FFFFFF;
+        }
+        .ob-chapter-row {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .ob-chapter-label {
+            font-size: 13px;
+            color: #64748B;
+            font-weight: 700;
+        }
+        .ob-chapter-input {
+            width: 86px !important;
+            text-align: center;
+        }
+        .ob-radio-group { display: none !important; }
+        .ob-btn {
+            width: 100%;
+            min-height: 52px;
+            border-radius: 18px;
+            background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+            color: #FFFFFF;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: -0.2px;
+            margin-top: 4px;
+            box-shadow: 0 12px 24px rgba(15,23,42,0.16);
+        }
+
     </style>
 </head>
 <body>
@@ -3253,37 +3382,35 @@
 
                 <!-- ── 온보딩 스텝 1: 처음 설정 ── -->
                 <div id="setupForm">
-                    <div class="ob-logo">✝</div>
-                    <div class="ob-title">열린하늘문교회</div>
-                    <div class="ob-subtitle">2026년 15기 제자반</div>
-
-                    <div class="ob-card">
-                        <div class="ob-section-label">👤 내 정보</div>
-                        <input type="text" id="setupName" class="ob-input" placeholder="이름을 입력하세요" />
-                        <div class="ob-radio-group">
-                            <label class="ob-radio-btn" id="radioMale">
-                                <input type="radio" name="gender" value="남자" checked onchange="obSelectGender(this)" hidden />
-                                형제반
-                            </label>
-                            <label class="ob-radio-btn" id="radioFemale">
-                                <input type="radio" name="gender" value="여자" onchange="obSelectGender(this)" hidden />
-                                자매반
-                            </label>
+                    <div class="ob-hero">
+                        <div class="ob-hero-label">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6"></path><path d="M9.5 6h5"></path><path d="M5 21V10.5L12 6l7 4.5V21"></path><path d="M9 21v-5h6v5"></path><path d="M7.5 11.5h0"></path><path d="M16.5 11.5h0"></path></svg>
+                            <span>열린하늘문교회</span>
                         </div>
+                        <div class="ob-hero-title">제자반 과제 도우미</div>
+                        <div class="ob-hero-subtitle">이름만 입력하고 바로 시작하세요</div>
                     </div>
 
-                    <div class="ob-card">
-                        <div class="ob-section-label">📖 성경 읽기 시작 위치</div>
-                        <div class="ob-section-desc">현재 읽고 있는 성경 위치를 선택해주세요.<br>나중에도 변경할 수 있어요.</div>
-                        <select id="setupBibleBook" class="ob-input" onchange="obUpdateChapterMax()">
-                        </select>
-                        <div class="ob-chapter-row">
-                            <span class="ob-chapter-label">장 (章)</span>
-                            <input type="number" id="setupBibleChapter" class="ob-input ob-chapter-input" min="1" value="1" placeholder="1" />
+                    <div class="ob-panel">
+                        <div class="ob-card">
+                            <div class="ob-section-label">이름</div>
+                            <div class="ob-section-desc">출석 이름 그대로 입력하면 기록을 이어가기 쉬워요.</div>
+                            <input type="text" id="setupName" class="ob-input" placeholder="이름을 입력하세요" />
                         </div>
-                    </div>
 
-                    <button class="ob-btn" onclick="handleSetupSubmit()">시작하기 →</button>
+                        <div class="ob-card">
+                            <div class="ob-section-label">성경 읽기 시작 위치</div>
+                            <div class="ob-section-desc">지금 읽고 있는 위치를 설정해두면 홈 화면과 장별 요약이 자연스럽게 이어져요.</div>
+                            <select id="setupBibleBook" class="ob-input" onchange="obUpdateChapterMax()">
+                            </select>
+                            <div class="ob-chapter-row">
+                                <span class="ob-chapter-label">현재 장</span>
+                                <input type="number" id="setupBibleChapter" class="ob-input ob-chapter-input" min="1" value="1" placeholder="1" />
+                            </div>
+                        </div>
+
+                        <button class="ob-btn" onclick="handleSetupSubmit()">이름 입력하고 시작하기</button>
+                    </div>
                 </div>
 
 
@@ -3730,7 +3857,7 @@
         function handleSetupSubmit() {
             const name = document.getElementById('setupName').value.trim();
             const password = document.getElementById('setupPassword') ? document.getElementById('setupPassword').value : '';
-            const gender = document.querySelector('input[name="gender"]:checked').value;
+            const gender = '남자';
             const bookIdx = parseInt(document.getElementById('setupBibleBook').value) || 0;
             const chapter = parseInt(document.getElementById('setupBibleChapter').value) || 1;
 

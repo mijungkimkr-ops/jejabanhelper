@@ -3510,16 +3510,6 @@
                     <div class="ob-card">
                         <div class="ob-section-label">👤 내 정보</div>
                         <input type="text" id="setupName" class="ob-input" placeholder="이름을 입력하세요" />
-                        <div class="ob-radio-group">
-                            <label class="ob-radio-btn" id="radioMale">
-                                <input type="radio" name="gender" value="남자" checked onchange="obSelectGender(this)" hidden />
-                                형제반
-                            </label>
-                            <label class="ob-radio-btn" id="radioFemale">
-                                <input type="radio" name="gender" value="여자" onchange="obSelectGender(this)" hidden />
-                                자매반
-                            </label>
-                        </div>
                     </div>
 
                     <div class="ob-card">
@@ -4003,8 +3993,6 @@
 
         function handleSetupSubmit() {
             const name = document.getElementById('setupName').value.trim();
-            const password = document.getElementById('setupPassword') ? document.getElementById('setupPassword').value : '';
-            const gender = document.querySelector('input[name="gender"]:checked').value;
             const bookIdx = parseInt(document.getElementById('setupBibleBook').value) || 0;
             const chapter = parseInt(document.getElementById('setupBibleChapter').value) || 1;
 
@@ -4013,7 +4001,7 @@
                 return;
             }
 
-            profile = { name, gender, setupDone: true };
+            profile = { name, setupDone: true };
             localStorage.setItem('jajaban15_profile', JSON.stringify(profile));
 
             // 성경 시작 위치 저장
@@ -4045,7 +4033,7 @@
         }
 
         function updateHeader() {
-            const title = `2026년 15기 제자반(${profile.gender})`;
+            const title = '2026년 15기 제자반(남자)';
             document.getElementById('headerTitle').textContent = title;
             updateWeekRing();
             updateCourseCard();

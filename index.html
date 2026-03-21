@@ -2856,6 +2856,119 @@
             }
         }
 
+    
+        /* v18: move week controls to true top-right and reduce to 80% */
+        .header-content {
+            position: relative !important;
+            padding-top: 2px !important;
+        }
+        .header-top {
+            position: static !important;
+            padding-right: 0 !important;
+            min-height: 0 !important;
+        }
+        .week-nav {
+            position: absolute !important;
+            top: 4px !important;
+            right: 0 !important;
+            transform: scale(0.8) !important;
+            transform-origin: top right !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
+            z-index: 3 !important;
+        }
+        .header-left-title {
+            max-width: calc(100% - 120px) !important;
+        }
+        @media (max-width: 480px) {
+            .week-nav {
+                top: 2px !important;
+                right: 0 !important;
+                transform: scale(0.8) !important;
+            }
+            .header-left-title {
+                max-width: calc(100% - 112px) !important;
+            }
+        }
+
+    
+        /* v19: add right-side inset to week controls to match left text padding */
+        .week-nav {
+            right: 18px !important;
+        }
+        @media (max-width: 480px) {
+            .week-nav {
+                right: 16px !important;
+            }
+        }
+
+    
+        /* v20: add top inset matching right inset for week controls */
+        .week-nav {
+            top: 18px !important;
+            right: 18px !important;
+        }
+        @media (max-width: 480px) {
+            .week-nav {
+                top: 16px !important;
+                right: 16px !important;
+            }
+        }
+
+    
+        /* v21: tighten space below nav and center progress knob precisely */
+        .nav-wrapper,
+        .tab-nav,
+        .main-nav,
+        .navigation-card {
+            margin-bottom: 18px !important;
+        }
+
+        /* fallback for the first content block under nav */
+        .content-section:first-of-type,
+        .page-section:first-of-type,
+        .screen-section:first-of-type,
+        .members-section:first-of-type,
+        .member-list-section:first-of-type {
+            margin-top: 0 !important;
+        }
+
+        /* week progress rail / dots / active knob alignment */
+        .week-ring {
+            position: relative !important;
+            display: flex !important;
+            align-items: center !important;
+            min-height: 32px !important;
+            padding: 0 4px !important;
+            overflow: visible !important;
+        }
+        .week-ring::before {
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+        }
+        .week-dot {
+            position: relative !important;
+            z-index: 1 !important;
+        }
+        .week-dot.active,
+        .week-dot.current,
+        .week-ring .active-dot,
+        .week-ring .current-dot {
+            width: 18px !important;
+            height: 18px !important;
+            min-width: 18px !important;
+            min-height: 18px !important;
+            border-width: 3px !important;
+            box-sizing: border-box !important;
+            position: relative !important;
+            top: 0 !important;
+            transform: none !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            box-shadow: 0 0 0 4px rgba(59,130,246,0.14) !important;
+        }
+
     </style>
 </head>
 <body>

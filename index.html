@@ -323,13 +323,13 @@
         .header-accent {
             display: block;
             position: absolute;
-            left: 10px;
-            bottom: 8px;
-            width: 156px;
-            height: 82px;
+            left: 12px;
+            bottom: 12px;
+            width: 148px;
+            height: 68px;
             border-radius: 999px;
             background: radial-gradient(circle at center, rgba(255,255,255,0.38) 0%, rgba(255,255,255,0.06) 52%, transparent 76%);
-            filter: blur(10px);
+            filter: blur(22px);
             pointer-events: none;
         }
         .header-inner {
@@ -446,6 +446,8 @@
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 0.05px;
+        
+            box-shadow: none;
         }
         .week-ring {
             display: flex;
@@ -3314,7 +3316,7 @@
             background: rgba(74,159,213,0.10);
             border: 1px solid rgba(74,159,213,0.25);
             border-radius: var(--radius-pill);
-            color: #2D88C4;
+            color: #000000;
             font-size: 11px;
             font-weight: 600;
             font-family: inherit;
@@ -3324,8 +3326,8 @@
         }
         .header-guide-btn:hover {
             background: rgba(74,159,213,0.14);
-            border-color: rgba(74,159,213,0.35);
-            color: #236E9D;
+            border-color: #000000;
+            color: #000000;
             transform: translateY(-1px);
         }
 .rule-mini-btn:hover {
@@ -3418,6 +3420,78 @@
         @media (max-width: 380px) {
             .info-button-row { grid-template-columns: 1fr; }
         }
+
+
+        /* ══════════════════════════════════════════
+           미션 스탬프 카드
+        ══════════════════════════════════════════ */
+        .stamp-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 16px 14px;
+            margin-bottom: 16px;
+        }
+        .stamp-card-header {
+            display: flex; align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .stamp-card-title { font-size: 13px; font-weight: 800; color: var(--text-primary); }
+        .stamp-card-count {
+            font-size: 11px; font-weight: 700; color: var(--cat-a);
+            background: rgba(91,141,239,0.1); padding: 3px 10px; border-radius: 20px;
+        }
+        .stamp-grid {
+            display: grid; grid-template-columns: repeat(6, 1fr);
+            gap: 6px; margin-bottom: 14px;
+        }
+        .stamp-cell { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .stamp-circle {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: 2px dashed #D1D5DB; background: var(--bg);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 9px; font-weight: 800; color: #C4C9D4;
+            position: relative; transition: all 0.3s; overflow: hidden;
+        }
+        .stamp-circle.done {
+            border: 2px solid #7BB3F7;
+            box-shadow: 0 2px 10px rgba(91,141,239,0.3);
+        }
+        .stamp-circle.done .stamp-inner {
+            width: 100%; height: 100%; border-radius: 50%;
+            background: linear-gradient(135deg, #5B8DEF, #a78bfa);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .stamp-circle.current {
+            border: 2px solid var(--cat-a); color: var(--cat-a);
+            background: rgba(91,141,239,0.06);
+            animation: stamp-pulse 2s infinite;
+        }
+        @keyframes stamp-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(91,141,239,0.3); }
+            50% { box-shadow: 0 0 0 5px rgba(91,141,239,0); }
+        }
+        .stamp-check { font-size: 18px; }
+        .stamp-week-label { font-size: 8px; font-weight: 600; color: var(--text-secondary); }
+        .stamp-week-label.done-label { color: var(--cat-a); }
+        .stamp-btn {
+            width: 100%; padding: 13px; border-radius: 12px; border: none;
+            font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer; transition: all 0.2s;
+        }
+        .stamp-btn.active {
+            background: var(--text-primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+        .stamp-btn.active:active { transform: scale(0.98); }
+        .stamp-btn.already { background: var(--surface2); color: var(--text-secondary); cursor: default; }
+        @keyframes stamp-pop {
+            0% { transform: scale(0.4); opacity: 0; }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .stamp-pop { animation: stamp-pop 0.4s cubic-bezier(0.175,0.885,0.32,1.275); }
 
     </style>
 </head>
@@ -3583,6 +3657,17 @@
                     <div class="weekly-items">
                         <div class="items-label">주간 항목</div>
                         <div id="weeklyItemsContainer"></div>
+                    </div>
+
+                    <div class="stamp-card">
+                        <div class="stamp-card-header">
+                            <span class="stamp-card-title">🏅 제자반 수료 스탬프</span>
+                            <span class="stamp-card-count" id="stampCount">0 / 30</span>
+                        </div>
+                        <div class="stamp-grid" id="stampGrid"></div>
+                        <button class="stamp-btn active" id="stampBtn" onclick="handleStamp()">
+                            이번 주 완료 도장 찍기 ✅
+                        </button>
                     </div>
                 </div>
             </div>
@@ -4275,6 +4360,7 @@
         }
 
         function renderChecklist() {
+            renderStamps();
             renderDailyItems();
             renderWeeklyItems();
             updateProgress();
@@ -4837,7 +4923,10 @@
 
         function loadData() {
             const stored = localStorage.getItem('jajaban15_v5');
-            return stored ? JSON.parse(stored) : {};
+            const data = stored ? JSON.parse(stored) : {};
+            if (data.stamp_w1 === undefined) data.stamp_w1 = true;
+            if (data.stamp_w2 === undefined) data.stamp_w2 = true;
+            return data;
         }
 
         function saveData(data) {
@@ -5117,6 +5206,60 @@
         document.addEventListener('DOMContentLoaded', function() {
             bsRenderGrid('ot');
         });
-        </script>
+    
+        // ══════════════════════════════════════════
+        // 미션 스탬프 시스템
+        // ══════════════════════════════════════════
+        const TOTAL_WEEKS = 30;
+
+        function isWeekStamped(week) {
+            return !!loadData()[`stamp_w${week}`];
+        }
+
+        function renderStamps() {
+            const grid = document.getElementById('stampGrid');
+            const countEl = document.getElementById('stampCount');
+            const btn = document.getElementById('stampBtn');
+            if (!grid) return;
+            let doneCount = 0, html = '';
+            for (let w = 1; w <= TOTAL_WEEKS; w++) {
+                const stamped = isWeekStamped(w);
+                const isCurrent = w === currentWeek;
+                if (stamped) doneCount++;
+                let cls = 'stamp-circle' + (stamped ? ' done' : isCurrent ? ' current' : '');
+                let inner = stamped
+                    ? `<div class="stamp-inner"><span class="stamp-check">✓</span></div>`
+                    : `<span>${w}</span>`;
+                html += `<div class="stamp-cell">
+                    <div class="${cls}" id="sc-${w}">${inner}</div>
+                    <span class="stamp-week-label${stamped?' done-label':''}">${w}주</span>
+                </div>`;
+            }
+            grid.innerHTML = html;
+            if (countEl) countEl.textContent = `${doneCount} / ${TOTAL_WEEKS}`;
+            if (!btn) return;
+            if (isWeekStamped(currentWeek)) {
+                btn.className = 'stamp-btn already';
+                btn.textContent = `✅ ${currentWeek}주차 완료!`;
+            } else {
+                btn.className = 'stamp-btn active';
+                btn.textContent = `${currentWeek}주차 완료 도장 찍기 ✅`;
+            }
+        }
+
+        function handleStamp() {
+            if (isWeekStamped(currentWeek)) return;
+            const data = loadData();
+            data[`stamp_w${currentWeek}`] = true;
+            saveData(data);
+            const circle = document.getElementById(`sc-${currentWeek}`);
+            if (circle) {
+                circle.classList.add('stamp-pop');
+                setTimeout(() => circle.classList.remove('stamp-pop'), 400);
+            }
+            renderStamps();
+        }
+
+    </script>
 </body>
 </html>

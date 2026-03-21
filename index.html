@@ -1441,24 +1441,10 @@
             font-size: 12px;
             font-weight: 600;
             color: #4A9FD5;
-            margin-bottom: 0;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(74,159,213,0.10);
-            border: 1px solid rgba(74,159,213,0.25);
-            border-radius: var(--radius-pill);
-            height: 31px;
-            padding: 0 14px;
-            line-height: 1;
-            white-space: nowrap;
-        }
-        .course-meta-row {
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
+            gap: 6px;
         }
         .today-bible-title {
             font-size: 13px;
@@ -1670,22 +1656,12 @@
 
         /* ── 홈 course card 리스타일 ── */
         .course-header {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 11px;
-            font-weight: 600;
-            letter-spacing: 0;
-            text-transform: none;
-            color: #2D88C4;
-            background: rgba(74,159,213,0.10);
-            border: 1px solid rgba(74,159,213,0.25);
-            border-radius: var(--radius-pill);
-            height: 31px;
-            padding: 0 14px;
-            line-height: 1;
-            margin-bottom: 0;
-            white-space: nowrap;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #4A9FD5;
+            margin-bottom: 4px;
         }
         .course-title-big {
             font-size: 22px;
@@ -3338,7 +3314,7 @@
             background: rgba(74,159,213,0.10);
             border: 1px solid rgba(74,159,213,0.25);
             border-radius: var(--radius-pill);
-            color: #000000;
+            color: #2D88C4;
             font-size: 11px;
             font-weight: 600;
             font-family: inherit;
@@ -3546,10 +3522,8 @@
 
                     <!-- 오늘 날짜 + 이번주 과제 카드 -->
                     <div class="today-bible-card" id="homeCourseCard">
-                        <div class="course-meta-row">
-                            <div class="today-date-label">📅 <span id="todayDateLabel"></span></div>
-                            <div class="course-header" id="homeWeekLabel">3주차</div>
-                        </div>
+                        <div class="today-date-label">📅 <span id="todayDateLabel"></span></div>
+                        <div class="course-header" id="homeWeekLabel">3주차</div>
                         <div class="course-title-big" id="homeCourseTitle">경건의 시간</div>
                         <div class="course-pill-row">
                             <div class="course-book-tag" id="homeCourseBook">📘 목적이 이끄는 삶 11~12장</div>

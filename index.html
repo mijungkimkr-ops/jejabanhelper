@@ -399,7 +399,7 @@
             text-shadow: 0 1px 0 rgba(255,255,255,0.25);
         }
         .header-subtitle {
-            display: none;
+            display: block;
         }
         .week-nav {
             position: absolute;
@@ -1435,6 +1435,7 @@
             padding: 18px;
             margin-bottom: 14px;
             box-shadow: var(--shadow-sm);
+            position: relative;
         }
         .today-date-label {
             font-size: 12px;
@@ -3243,6 +3244,181 @@
             background: rgba(91,141,239,0.08); border-color: var(--cat-a);
             color: var(--cat-a);
         }
+    
+
+        /* ── 제자반 가이드 버튼 + 모달 ───────────────────────── */
+        .info-button-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+        }
+        .rule-button {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: background 0.15s, transform 0.15s;
+            box-shadow: var(--shadow-sm);
+        }
+        .rule-button:hover { background: var(--surface2); transform: translateY(-1px); }
+        .course-pill-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+        .rule-mini-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(74,159,213,0.10);
+            border: 1px solid rgba(74,159,213,0.25);
+            color: #2D88C4;
+            font-size: 11px;
+            font-weight: 600;
+            height: 31px;
+            padding: 0 10px;
+            border-radius: var(--radius-pill);
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+            line-height: 1;
+        }
+        .rule-mini-btn-floating {
+            position: absolute;
+            top: 52px;
+            right: 18px;
+            z-index: 2;
+        }
+        .header-guide-row {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-start;
+        }
+        .header-guide-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 31px;
+            padding: 0 12px;
+            background: rgba(74,159,213,0.10);
+            border: 1px solid rgba(74,159,213,0.25);
+            border-radius: var(--radius-pill);
+            color: #000000;
+            font-size: 11px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .header-guide-btn:hover {
+            background: rgba(74,159,213,0.14);
+            border-color: rgba(74,159,213,0.35);
+            color: #236E9D;
+            transform: translateY(-1px);
+        }
+.rule-mini-btn:hover {
+            background: rgba(74,159,213,0.14);
+            border-color: rgba(74,159,213,0.35);
+            color: #236E9D;
+            transform: translateY(-1px);
+        }
+        .rules-summary-card {
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+            border: 1px solid rgba(15,23,42,0.06);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 14px;
+        }
+        .rules-summary-title {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        .rules-summary-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        .rules-chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .rules-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+        .rules-section {
+            margin-bottom: 18px;
+        }
+        .rules-section:last-child { margin-bottom: 0; }
+        .rules-section-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            letter-spacing: -0.2px;
+        }
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .rules-item {
+            background: var(--surface3);
+            border: 1px solid rgba(15,23,42,0.06);
+            border-radius: 16px;
+            padding: 12px 13px;
+        }
+        .rules-item strong {
+            display: block;
+            font-size: 13px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+        .rules-item span {
+            display: block;
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+        .rules-note-box {
+            background: #FFF7ED;
+            color: #9A3412;
+            border: 1px solid #FED7AA;
+            border-radius: 16px;
+            padding: 12px 13px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 12px;
+        }
+        @media (max-width: 380px) {
+            .info-button-row { grid-template-columns: 1fr; }
+        }
+
     </style>
 </head>
 <body>
@@ -3302,7 +3478,7 @@
                     <div class="header-top">
                         <div class="header-left">
                             <div class="header-left-title" id="headerTitle">2026년 15기 제자반(남자)</div>
-                            <div class="header-subtitle"></div>
+                            <div class="header-subtitle"><div class="header-guide-row"><button class="header-guide-btn" onclick="openRulesModal()">제자반 가이드</button></div></div>
                         </div>
                         <div class="week-nav">
                             <button onclick="prevWeek()">‹</button>
@@ -3349,8 +3525,10 @@
                         <div class="today-date-label">📅 <span id="todayDateLabel"></span></div>
                         <div class="course-header" id="homeWeekLabel">3주차</div>
                         <div class="course-title-big" id="homeCourseTitle">경건의 시간</div>
-                        <div class="course-book-tag" id="homeCourseBook">📘 목적이 이끄는 삶 11~12장</div>
-                        <div style="margin-top:14px;">
+                        <div class="course-pill-row">
+                            <div class="course-book-tag" id="homeCourseBook">📘 목적이 이끄는 삶 11~12장</div>
+                        </div>
+                        <div class="info-button-row">
                             <button class="curriculum-button" style="margin-bottom:0;" onclick="openCurriculumModal()">📋 전체 커리큘럼 보기</button>
                         </div>
                     </div>
@@ -3469,6 +3647,17 @@
                 <button class="modal-close" onclick="closeCurriculumModal()">×</button>
             </div>
             <div class="modal-body" id="curriculumContent"></div>
+        </div>
+    </div>
+
+    <!-- RULES MODAL -->
+    <div class="modal" id="rulesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>제자반 가이드</h2>
+                <button class="modal-close" onclick="closeRulesModal()">×</button>
+            </div>
+            <div class="modal-body" id="rulesModalBody"></div>
         </div>
     </div>
 
@@ -3937,6 +4126,100 @@
             });
 
             document.getElementById('homeVerses').innerHTML = html;
+        }
+
+
+        const DISCIPLESHIP_RULES = {
+            sections: [
+                {
+                    title: '첫 모임 전에 준비할 것',
+                    items: [
+                        ['기도제목', '바인더 노트에 자신과 가족의 기도제목을 구체적으로 3가지 이상 적어오기'],
+                        ['준비 비용', '제자훈련 교재 및 준비사항을 위한 대금 준비'],
+                        ['교재 예습', '서론 2회, 오리엔테이션 2회, 1과 「나의 신앙고백과 간증」 읽기'],
+                        ['생활 준비', '성경읽기 하루 5장, 기도 매일 30분 이상, 성경암송 고후 5:17 / 갈 2:20, 설교요약 주일·수요 2편, 독후감 「아프지도 말고 죽지도 말자」, 기도후원자 2명 선정, 신앙간증문 작성']
+                    ]
+                },
+                {
+                    title: '모임 시간 · 장소',
+                    items: [
+                        ['시간 규칙', '모임 시작 15분 전에 미리 모여 인사하고 준비한다'],
+                        ['벌금 규칙', '1분 지각도 10,000원 / 휴대폰 벨소리 10,000원 / 결석 20,000원'],
+                        ['수료 기준', '무단결석 2번이면 수료할 수 없다'],
+                        ['장소 규칙', '훈련모임은 6층 제자훈련실에서 진행하고, 이후 식사 교제는 별도 장소에서 갖는다'],
+                        ['식사 섬김', '훈련 초기에 각 훈련생 가정 1회씩 집을 개방해 식사 섬김을 하며, 식사는 1식 3찬으로 간단히 준비한다']
+                    ]
+                },
+                {
+                    title: '관계 · 교제 원칙',
+                    items: [
+                        ['금전 거래 금지', '제자반끼리는 차비 포함 1만원 이상의 돈 거래를 하지 않는다'],
+                        ['비밀 유지', '제자반 안에서 나눈 대화 내용은 누구에게도 발설하지 않는다'],
+                        ['전화 교제', '일주일에 2명씩 돌아가며 전화 통화로 격려하고 기도제목을 나눈다. 문자만으로 대신하지 않는다'],
+                        ['서로 존중', '신앙경력·나이·직업으로 위치를 정하지 않고 반드시 경어를 사용한다'],
+                        ['담당교역자 응답', '담당교역자의 전화나 문자에는 시간을 지체하지 않고 답한다']
+                    ]
+                },
+                {
+                    title: '대화하는 법',
+                    items: [
+                        ['답변 방식', '질문에는 예/아니오 식 기계적 답변이 아니라 자신의 생각·경험·의견을 담아 답한다'],
+                        ['질문 종류', '이해를 위한 질문은 관찰·이해한 내용으로, 적용을 위한 질문은 삶을 비추어, 결단을 위한 질문은 개인적·구체적·실천가능한 내용으로 답한다'],
+                        ['시간 원칙', '적용과 결단 질문은 3분을 넘기지 않고, 어떤 질문에도 5분 이상 답변하지 않는다'],
+                        ['의견 차이', '다른 사람에게 맞다/틀리다/아니다로 이어가지 않고 「내 생각에는」 형식으로 자신의 견해만 밝힌다'],
+                        ['침묵 시', '누군가 답하지 않으면 잠시 기다리고, 그래도 없을 경우 인도자가 지목한 사람이 답한다']
+                    ]
+                },
+                {
+                    title: '매일 · 매주 해야 할 과제',
+                    items: [
+                        ['교재예습', '예습할 때는 연필로 기록하고, 훈련 시에는 볼펜 사용'],
+                        ['성경읽기 · QT', '매일 지정된 성경을 읽고 QT는 매일 하는 것을 원칙으로 한다'],
+                        ['기도', '매일 30분 이상 기도한다'],
+                        ['암송', '암송카드로 1주일에 2개씩 외운다'],
+                        ['독서와 설교요약', '독후감은 요약이 아니라 마음·느낌·결단·적용을 정리하고, 설교요약은 주일·수요예배를 요약해 결단과 적용을 기록한다'],
+                        ['주간점검표', '자신의 스케줄을 매일 기록하고 생활숙제 및 전화교제 내용을 정리한다']
+                    ]
+                },
+                {
+                    title: '훈련 중 시험이 될 수 있는 것',
+                    items: [
+                        ['과제 부담감', '과제가 많고 가정생활까지 겹쳐 힘들 수 있으므로 세밀한 일정 관리가 필요하다. 못했을 때도 그대로 오기'],
+                        ['가정·직장 문제', '가족·친척·직장에서 갈등이나 문제가 생길 수 있다'],
+                        ['상호 갈등', '가치관·기질 차이와 경쟁의식에서 오는 갈등과 미움이 생길 수 있다'],
+                        ['내적 갈등', '건강, 권태, 회의감 같은 자기 자신과의 갈등이 생길 수 있다'],
+                        ['비교와 감정', '다른 반, 교역자, 사람과 비교하지 말고 교역자가 싫어질 때에도 계속 기도하며 영적 전쟁임을 기억하기']
+                    ]
+                }
+            ],
+        };
+
+        function renderRulesModal() {
+            const root = document.getElementById('rulesModalBody');
+            if (!root) return;
+            const sections = DISCIPLESHIP_RULES.sections.map(section => `
+                <div class="rules-section">
+                    <div class="rules-section-title">${section.title}</div>
+                    <div class="rules-list">
+                        ${section.items.map(item => `
+                            <div class="rules-item">
+                                <strong>${item[0]}</strong>
+                                <span>${item[1]}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+            root.innerHTML = sections;
+        }
+
+        function openRulesModal() {
+            renderRulesModal();
+            document.getElementById('rulesModal').classList.add('active');
+        }
+
+        function closeRulesModal() {
+            document.getElementById('rulesModal').classList.remove('active');
         }
 
         function openCurriculumModal() {
